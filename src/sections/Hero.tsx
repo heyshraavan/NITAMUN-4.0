@@ -3,11 +3,11 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { conferenceConfig } from '../data/config';
 import { WorldMap } from '../components/WorldMap';
-import { Button } from '../components/Button';
+import { HeroUiverseButton } from '../components/HeroUiverseButton';
 import { scrollToSection } from '../lib/scroll';
 import { checkReducedMotion } from '../lib/animations';
 import { useNavigation } from '../context/NavigationContext';
-import { ArrowDown, Globe2, Calendar } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import emblemCircularWebp from '../assets/emblem-circular.webp';
 import emblemCircularPng from '../assets/emblem-circular.png';
 
@@ -197,37 +197,18 @@ export const Hero: React.FC = () => {
               ref={ctaRef}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-1"
             >
-              <Button
-                variant="primary"
-                size="lg"
+              <HeroUiverseButton
+                variant="crimson"
                 onClick={() => navigateTo('registration')}
-                withArrow
-                className="shadow-md"
               >
                 Register for NITAMUN 4.0 | Early Bird ₹400
-              </Button>
-              <Button
-                variant="editorial"
-                size="lg"
+              </HeroUiverseButton>
+              <HeroUiverseButton
+                variant="ivory"
                 onClick={() => navigateTo('events')}
               >
                 View Important Dates &amp; Fees
-              </Button>
-            </div>
-
-            {/* Subtle Metadata Row */}
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono-tech text-[#25231F]/70">
-              <div className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#CB1B29]" />
-                <span className="font-semibold text-[#25231F]">{conferenceConfig.dates.displayDate}</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1.5">
-                <Globe2 className="w-3.5 h-3.5 text-[#CB1B29]" />
-                <span className="uppercase">{conferenceConfig.dates.mode} Conference</span>
-              </div>
-              <span>•</span>
-              <span>MUNSOC NIT AGARTALA</span>
+              </HeroUiverseButton>
             </div>
           </div>
 

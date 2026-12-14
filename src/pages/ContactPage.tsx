@@ -178,10 +178,6 @@ export const ContactPage: React.FC = () => {
           {/* Left Column: Official Contact Information (5 Cols) */}
           <div className="lg:col-span-5 space-y-8">
             <div className="p-8 bg-[#F6F4EB] border border-[#25231F]/15 space-y-6">
-              <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-widest block">
-                // OFFICIAL SECRETARIAT CONTACT
-              </span>
-
               {/* Email Address with Copy Button */}
               <div className="space-y-1.5">
                 <span className="text-xs font-mono-tech text-[#25231F]/60 uppercase">Official Email</span>
@@ -301,9 +297,6 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-7">
             <div className="p-8 sm:p-10 bg-[#F6F4EB] border border-[#25231F]/15 space-y-6">
               <div>
-                <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-widest block mb-1">
-                  // TRANSMIT DIRECT INQUIRY
-                </span>
                 <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F]">
                   Secretariat Inquiry Form
                 </h3>

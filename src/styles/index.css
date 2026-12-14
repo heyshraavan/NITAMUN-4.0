@@ -218,6 +218,118 @@ select:focus-visible {
   opacity: 1 !important;
 }
 
+/*
+ * Homepage Hero CTA Buttons
+ * From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/new-bird-34
+ * MIT License, Copyright (c) adamgiebl (Adam Giebl)
+ */
+.hero-uiverse-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 2.95em;
+  max-width: 100%;
+  padding: 0.6em 3.35em 0.6em 1.25em;
+  border-radius: 0.9em;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  transition: transform 0.18s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-uiverse-btn--crimson {
+  background-color: #CB1B29;
+  color: #EBE9D8;
+  border: 1px solid #A51420;
+  box-shadow: 0 4px 12px rgba(165, 20, 32, 0.22);
+}
+
+.hero-uiverse-btn--ivory {
+  background-color: #EBE9D8;
+  color: #25231F;
+  border: 1px solid rgba(37, 35, 31, 0.28);
+  box-shadow: 0 2px 8px rgba(37, 35, 31, 0.08);
+}
+
+.hero-uiverse-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Expanding icon container & synced text layer keep label readable across every frame */
+.hero-uiverse-pill {
+  position: absolute;
+  inset: 0.3em;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0.3em 3.05em 0.3em 0.95em;
+  border-radius: 0.7em;
+  pointer-events: none;
+  clip-path: inset(0 0 0 calc(100% - 2.35em) round 0.7em);
+  transition: clip-path 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-uiverse-btn--crimson .hero-uiverse-pill {
+  background-color: #EBE9D8;
+  color: #CB1B29;
+}
+
+.hero-uiverse-btn--ivory .hero-uiverse-pill {
+  background-color: #25231F;
+  color: #EBE9D8;
+}
+
+.hero-uiverse-pill-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.hero-uiverse-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.35em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-uiverse-arrow-icon {
+  width: 1.25em;
+  height: 1.25em;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-uiverse-btn:hover .hero-uiverse-pill {
+  clip-path: inset(0 0 0 calc(0% + 0px) round 0.7em);
+}
+
+.hero-uiverse-btn:hover .hero-uiverse-arrow-icon {
+  transform: translateX(0.12em);
+}
+
+.hero-uiverse-btn:active {
+  transform: scale(0.95);
+}
+
+.hero-uiverse-btn:focus-visible {
+  outline: 2px solid #CB1B29;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(203, 27, 41, 0.18);
+}
+
+.hero-uiverse-btn--ivory:focus-visible {
+  border-color: #CB1B29;
+}
+
 /* Accessibility: Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -225,5 +337,16 @@ select:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-uiverse-pill,
+  .hero-uiverse-arrow-icon,
+  .hero-uiverse-btn {
+    transition: none !important;
+  }
+
+  .hero-uiverse-btn:hover .hero-uiverse-arrow-icon,
+  .hero-uiverse-btn:active {
+    transform: none !important;
   }
 }

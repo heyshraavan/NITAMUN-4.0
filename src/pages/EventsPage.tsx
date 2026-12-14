@@ -54,9 +54,6 @@ export const EventsPage: React.FC = () => {
                   <Calendar className="w-5 h-5 text-[#CB1B29]" />
                 </span>
                 <div>
-                  <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-wider block">
-                    CONFERENCE DATES
-                  </span>
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F]">
                     Important Dates
                   </h2>
@@ -120,17 +117,11 @@ export const EventsPage: React.FC = () => {
                   <CreditCard className="w-5 h-5 text-[#CB1B29]" />
                 </span>
                 <div>
-                  <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-wider block">
-                    REGISTRATION FEES
-                  </span>
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F]">
                     Registration Fees
                   </h2>
                 </div>
               </div>
-              <span className="text-xs font-mono-tech text-[#CB1B29] font-bold uppercase">
-                INDIVIDUAL DELEGATE TRACK
-              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -213,9 +204,6 @@ export const EventsPage: React.FC = () => {
                   <Users className="w-5 h-5 text-[#CB1B29]" />
                 </span>
                 <div>
-                  <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-wider block">
-                    ELIGIBILITY &amp; PARTICIPANTS
-                  </span>
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F]">
                     Participants
                   </h2>
@@ -253,9 +241,6 @@ export const EventsPage: React.FC = () => {
                   <Award className="w-5 h-5 text-[#CB1B29]" />
                 </span>
                 <div>
-                  <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-wider block">
-                    COMMITTEE AWARDS
-                  </span>
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F]">
                     Awards Per Committee
                   </h2>

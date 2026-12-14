@@ -25,9 +25,6 @@ export const HomePage: React.FC = () => {
           {/* Eyebrow & Editorial Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono-tech text-[#CB1B29] tracking-widest uppercase mb-2">
-                <span>CONFERENCE OVERVIEW</span>
-              </div>
               <h2 className="text-3xl sm:text-5xl font-serif-display font-bold text-[#25231F] leading-tight">
                 Conference Highlights
               </h2>
@@ -56,9 +53,6 @@ export const HomePage: React.FC = () => {
                 <div className="w-10 h-10 rounded-xs bg-[#25231F] text-[#EBE9D8] flex items-center justify-center mb-6 group-hover:bg-[#CB1B29] transition-colors">
                   <Compass className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold block mb-1">
-                  ABOUT US
-                </span>
                 <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F] mb-3">
                   About NITAMUN & MUNSOC
                 </h3>
@@ -81,9 +75,6 @@ export const HomePage: React.FC = () => {
                 <div className="w-10 h-10 rounded-xs bg-[#25231F] text-[#EBE9D8] flex items-center justify-center mb-6 group-hover:bg-[#CB1B29] transition-colors">
                   <Calendar className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold block mb-1">
-                  SCHEDULE & FEES
-                </span>
                 <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F] mb-3">
                   Important Dates & Fees
                 </h3>
@@ -106,9 +97,6 @@ export const HomePage: React.FC = () => {
                 <div className="w-10 h-10 rounded-xs bg-[#25231F] text-[#EBE9D8] flex items-center justify-center mb-6 group-hover:bg-[#CB1B29] transition-colors">
                   <Users className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold block mb-1">
-                  COMMITTEES
-                </span>
                 <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F] mb-3">
                   The 4 Simulation Councils
                 </h3>
@@ -130,9 +118,6 @@ export const HomePage: React.FC = () => {
           <div className="pt-12 border-t border-[#25231F]/15">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold">
-                  SIMULATION COUNCILS
-                </span>
                 <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F]">
                   Four Simulation Councils
                 </h3>

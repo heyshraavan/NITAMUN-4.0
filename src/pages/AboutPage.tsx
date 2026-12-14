@@ -123,10 +123,7 @@ export const AboutPage: React.FC = () => {
         {/* 4. Why Participate in NITAMUN (5 Pillars) */}
         <div className="mb-24 p-8 sm:p-12 bg-[#F6F4EB] border border-[#25231F]/15">
           <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono-tech uppercase text-[#CB1B29] font-bold tracking-widest block">
-              WHY DELEGATES PARTICIPATE
-            </span>
-            <h3 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#25231F] mt-1">
+            <h3 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#25231F]">
               Why Delegates Choose NITAMUN
             </h3>
             <p className="text-sm text-[#25231F]/70 font-body mt-2">

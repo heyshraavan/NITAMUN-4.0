@@ -106,13 +106,6 @@ export const ExecutiveLeadership: React.FC = () => {
               The leadership steering NITAMUN 4.0, bringing together vision, coordination and diplomatic purpose.
             </p>
           </div>
-
-          {/* Administrative Badge */}
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 bg-[#F6F4EB] border border-[#25231F]/15 rounded-xs text-xs font-mono-tech text-[#25231F]/70">
-            <span className="w-2 h-2 rounded-full bg-[#CB1B29]" />
-            <span className="font-bold">EXECUTIVE BOARD</span>
-            <span>• 4 Principals</span>
-          </div>
         </div>
 
         {/* Tier 1 Grid: 4 columns on desktop */}
@@ -158,13 +151,6 @@ export const ExecutiveLeadership: React.FC = () => {
             <p className="text-xs sm:text-sm text-[#25231F]/80 font-body leading-relaxed mt-2">
               The team working behind the scenes to bring every aspect of NITAMUN 4.0 together.
             </p>
-          </div>
-
-          {/* Departmental Count Badge */}
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-[#F6F4EB] border border-[#25231F]/15 rounded-xs text-xs font-mono-tech text-[#25231F]/70">
-            <span className="w-2 h-2 rounded-full bg-[#CB1B29]" />
-            <span className="font-bold">SECRETARIAT CORPS</span>
-            <span>• {secretariatMembers.length} Members</span>
           </div>
         </div>
 

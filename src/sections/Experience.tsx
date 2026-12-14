@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { checkReducedMotion } from '../lib/animations';
-import { Search, UserCheck, Mic, Handshake, FileCheck, ArrowRight } from 'lucide-react';
+import { Search, UserCheck, Mic, Handshake, FileCheck } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,12 +96,6 @@ export const Experience: React.FC = () => {
           variant="dark"
           className="!mb-0 [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:lg:text-4xl [&_p]:text-xs [&_p]:sm:text-sm [&_p]:!mt-1.5 [&>div.my-4]:!my-1.5"
         />
-
-        {/* Scroll narrative tip on desktop */}
-        <div className="hidden lg:flex items-center gap-2 text-[11px] font-mono-tech text-[#CB1B29] tracking-wider uppercase mt-1.5">
-          <span>Scroll to explore the conference progression</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </div>
       </div>
 
       {/* Horizontal Pinned Track Wrapper */}
