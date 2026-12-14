@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigation } from '../context/NavigationContext';
 import { conferenceConfig, NavDestinationId } from '../data/config';
@@ -10,6 +10,19 @@ export const FloatingNavbar: React.FC = () => {
   const { currentDestination, navigateTo } = useNavigation();
   const [isDockHovered, setIsDockHovered] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const collapseTimer = useRef<number | undefined>(undefined);
+
+  // Expand at once on hover, but collapse after a short delay, so a cursor
+  // resting on the dock's edge can't toggle it back and forth (flicker).
+  const expandDock = () => {
+    window.clearTimeout(collapseTimer.current);
+    setIsDockHovered(true);
+  };
+  const collapseDock = () => {
+    window.clearTimeout(collapseTimer.current);
+    collapseTimer.current = window.setTimeout(() => setIsDockHovered(false), 150);
+  };
+  useEffect(() => () => window.clearTimeout(collapseTimer.current), []);
 
   // Lock background scrolling and support Escape key when mobile menu is open
   useEffect(() => {
@@ -79,8 +92,8 @@ export const FloatingNavbar: React.FC = () => {
           ========================================================================= */}
       <nav
         aria-label="Floating Primary Navigation"
-        onMouseEnter={() => setIsDockHovered(true)}
-        onMouseLeave={() => setIsDockHovered(false)}
+        onMouseEnter={expandDock}
+        onMouseLeave={collapseDock}
         style={{
           transform: 'translate3d(-50%, 0, 0)',
           bottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
@@ -99,7 +112,10 @@ export const FloatingNavbar: React.FC = () => {
               aria-label={`${dest.label} | Destination 0${idx + 1}`}
               aria-current={isActive ? 'page' : undefined}
               className={`group relative flex items-center justify-center rounded-full text-xs font-heading font-medium uppercase tracking-wider transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CB1B29] ${
-                isDockHovered ? 'px-3.5 py-2' : 'w-10 h-10 p-2'
+                // Same height (h-10) in both states: if the expanded dock were
+                // shorter, a cursor near its top edge would fall outside it,
+                // collapse it, land inside again and loop (the flicker).
+                isDockHovered ? 'h-10 px-3.5' : 'w-10 h-10 p-2'
               } ${
                 isActive
                   ? 'bg-[#CB1B29] text-[#EBE9D8] shadow-sm font-semibold'
