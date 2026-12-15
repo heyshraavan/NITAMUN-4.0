@@ -105,8 +105,17 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   });
 
   const navigateTo = useCallback((destination: NavDestinationId) => {
-    setCurrentDestination(destination);
     const targetPath = getPathForDestination(destination);
+
+    // Defensive canonical-domain enforcement during client-side navigation
+    if (typeof window !== 'undefined' && window.location.hostname === 'nitamun.co.in') {
+      window.location.replace(
+        `https://www.nitamun.co.in${targetPath}${window.location.search}${window.location.hash}`
+      );
+      return;
+    }
+
+    setCurrentDestination(destination);
 
     // Update browser history with clean path
     if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {

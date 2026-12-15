@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nitamun.co.in"
+        }
+      ],
+      "destination": "https://www.nitamun.co.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

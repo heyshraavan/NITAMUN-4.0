@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#25231F" />
+    <!-- Canonical Domain Enforcement (Apex nitamun.co.in -> www.nitamun.co.in) -->
+    <script type="text/javascript">
+      (function () {
+        if (window.location.hostname === 'nitamun.co.in') {
+          window.location.replace(
+            'https://www.nitamun.co.in' +
+              window.location.pathname +
+              window.location.search +
+              window.location.hash
+          );
+        }
+      })();
+    </script>
     <title>NITAMUN 4.0 | India's Largest Online Model United Nations</title>
     <meta name="description" content="NITAMUN 4.0 is an online Model United Nations conference organised by the Model United Nations Society (MUNSOC), National Institute of Technology Agartala, on January 23–24, 2027." />
     
