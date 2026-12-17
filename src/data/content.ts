@@ -249,9 +249,10 @@ export const committeesData: CommitteeItem[] = [
     type: "Specialized Indian Parliamentary Simulation",
     delegationType: "Single Representative (Indian Political Leaders)",
     agenda: {
-      status: "TBA",
-      title: "TO BE ANNOUNCED",
-      description: "Official agenda item to be released by the Executive Board prior to accreditation.",
+      status: "CONFIRMED",
+      title:
+        "Examining the proposed delimitation of Lok Sabha and Legislative Assembly constituencies and its impact on federal balance and the implementation of women's reservation",
+      description: "",
     },
     overview:
       "A high-octane parliamentary forum capturing the vibrancy, ideological friction, and constitutional debates of Indian politics. Representatives articulate political party lines, cross-examine national policies, and negotiate bipartisan legislative consensus.",

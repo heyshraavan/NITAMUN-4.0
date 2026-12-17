@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { conferenceConfig } from '../data/config';
-import { AVAILABLE_COMMITTEES, getPortfoliosForCommittee } from '../data/portfolios';
+import {
+  AVAILABLE_COMMITTEES,
+  getPortfolioOptionsForCommittee,
+  isStrictPortfolioCommittee,
+  isPortfolioAllowedForCommittee,
+} from '../data/portfolios';
 import { SectionHeading } from '../components/SectionHeading';
 import { Button } from '../components/Button';
 import { PolicyModal } from '../components/PolicyModal';
@@ -124,31 +129,41 @@ export const RegistrationPage: React.FC = () => {
     setFormData((prev) => {
       const next = { ...prev };
 
-      // Set new committee and clear its 4 portfolios
+      const prevCommitteeKey = `preference${prefIndex}Committee` as keyof RegistrationFormData;
+      const prevCommittee = prev[prevCommitteeKey] as string;
+      const retainIfValidForNew = (portfolioVal: string) => {
+        if (!newCommittee || !portfolioVal) return '';
+        if (!isStrictPortfolioCommittee(prevCommittee) || !isStrictPortfolioCommittee(newCommittee)) {
+          return '';
+        }
+        return isPortfolioAllowedForCommittee(newCommittee, portfolioVal) ? portfolioVal : '';
+      };
+
+      // Set new committee and clear any portfolio selections invalid for the new committee
       if (prefIndex === 1) {
         next.preference1Committee = newCommittee;
-        next.preference1Portfolio1 = '';
-        next.preference1Portfolio2 = '';
-        next.preference1Portfolio3 = '';
-        next.preference1Portfolio4 = '';
+        next.preference1Portfolio1 = retainIfValidForNew(prev.preference1Portfolio1);
+        next.preference1Portfolio2 = retainIfValidForNew(prev.preference1Portfolio2);
+        next.preference1Portfolio3 = retainIfValidForNew(prev.preference1Portfolio3);
+        next.preference1Portfolio4 = retainIfValidForNew(prev.preference1Portfolio4);
       } else if (prefIndex === 2) {
         next.preference2Committee = newCommittee;
-        next.preference2Portfolio1 = '';
-        next.preference2Portfolio2 = '';
-        next.preference2Portfolio3 = '';
-        next.preference2Portfolio4 = '';
+        next.preference2Portfolio1 = retainIfValidForNew(prev.preference2Portfolio1);
+        next.preference2Portfolio2 = retainIfValidForNew(prev.preference2Portfolio2);
+        next.preference2Portfolio3 = retainIfValidForNew(prev.preference2Portfolio3);
+        next.preference2Portfolio4 = retainIfValidForNew(prev.preference2Portfolio4);
       } else if (prefIndex === 3) {
         next.preference3Committee = newCommittee;
-        next.preference3Portfolio1 = '';
-        next.preference3Portfolio2 = '';
-        next.preference3Portfolio3 = '';
-        next.preference3Portfolio4 = '';
+        next.preference3Portfolio1 = retainIfValidForNew(prev.preference3Portfolio1);
+        next.preference3Portfolio2 = retainIfValidForNew(prev.preference3Portfolio2);
+        next.preference3Portfolio3 = retainIfValidForNew(prev.preference3Portfolio3);
+        next.preference3Portfolio4 = retainIfValidForNew(prev.preference3Portfolio4);
       } else if (prefIndex === 4) {
         next.preference4Committee = newCommittee;
-        next.preference4Portfolio1 = '';
-        next.preference4Portfolio2 = '';
-        next.preference4Portfolio3 = '';
-        next.preference4Portfolio4 = '';
+        next.preference4Portfolio1 = retainIfValidForNew(prev.preference4Portfolio1);
+        next.preference4Portfolio2 = retainIfValidForNew(prev.preference4Portfolio2);
+        next.preference4Portfolio3 = retainIfValidForNew(prev.preference4Portfolio3);
+        next.preference4Portfolio4 = retainIfValidForNew(prev.preference4Portfolio4);
       }
 
       // If newCommittee was already selected in another slot, clear that slot to avoid duplicate
@@ -278,6 +293,19 @@ export const RegistrationPage: React.FC = () => {
     if (new Set(selectedCommittees).size !== selectedCommittees.length) {
       newErrors.committees = 'Selected committee preferences must be distinct.';
     }
+
+    // Enforce approved portfolio selections for strict committees (UNSC, UNHRC, UNCSW)
+    ([1, 2, 3, 4] as const).forEach((prefIdx) => {
+      const comm = formData[`preference${prefIdx}Committee` as keyof RegistrationFormData] as string;
+      if (comm && isStrictPortfolioCommittee(comm)) {
+        ([1, 2, 3, 4] as const).forEach((choiceIdx) => {
+          const val = formData[`preference${prefIdx}Portfolio${choiceIdx}` as keyof RegistrationFormData] as string;
+          if (val && !isPortfolioAllowedForCommittee(comm, val)) {
+            newErrors.committees = `Selected portfolio "${val}" is not permitted for ${comm}. Please choose an approved portfolio.`;
+          }
+        });
+      }
+    });
 
     // Consent
     if (!formData.consent) {
@@ -410,7 +438,10 @@ export const RegistrationPage: React.FC = () => {
     const isMandatory = prefIndex === 1 || prefIndex === 2;
     const commKey = `preference${prefIndex}Committee` as keyof RegistrationFormData;
     const selectedCommittee = formData[commKey] as string;
-    const availablePortfolios = selectedCommittee ? getPortfoliosForCommittee(selectedCommittee) : [];
+    const availablePortfolioOptions = selectedCommittee
+      ? getPortfolioOptionsForCommittee(selectedCommittee)
+      : [];
+    const isStrictCommittee = selectedCommittee ? isStrictPortfolioCommittee(selectedCommittee) : false;
 
     // Find other selected committees to disable them in this dropdown
     const otherSelectedCommittees = ([1, 2, 3, 4] as const)
@@ -505,6 +536,12 @@ export const RegistrationPage: React.FC = () => {
             </span>
           </div>
 
+          {selectedCommittee && availablePortfolioOptions.length === 0 && (
+            <p className="text-xs font-body text-[#25231F]/65">
+              Portfolio allocation details will be announced separately.
+            </p>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {([1, 2, 3, 4] as const).map((choiceIdx) => {
               const portKey = `preference${prefIndex}Portfolio${choiceIdx}` as keyof RegistrationFormData;
@@ -529,7 +566,9 @@ export const RegistrationPage: React.FC = () => {
                   value={portValue}
                   onChange={(val) => handlePortfolioChange(prefIndex, choiceIdx, val)}
                   disabled={isDisabled}
-                  suggestions={availablePortfolios}
+                  options={availablePortfolioOptions}
+                  strictSelection={isStrictCommittee}
+                  committee={selectedCommittee}
                   otherSelectedPortfolios={otherCardPortfolios}
                   placeholder={isDisabled ? 'Select committee first' : 'Type or search portfolio...'}
                 />

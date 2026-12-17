@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { CommitteeItem } from '../data/content';
+import { COMMITTEE_PORTFOLIOS, CommitteeId } from '../data/portfolios';
 import { Button } from './Button';
 import { CommitteeInsignia } from './CommitteeInsignia';
 import { useNavigation } from '../context/NavigationContext';
@@ -18,6 +19,9 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
 }) => {
   const { navigateTo } = useNavigation();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const committeePortfolios = COMMITTEE_PORTFOLIOS[committee.acronym as CommitteeId];
+  const hasPublishedPortfolios = Boolean(committeePortfolios?.strictSelection && committeePortfolios.portfolios.length > 0);
+  const isAgendaConfirmed = committee.agenda.status === 'CONFIRMED';
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -66,9 +70,15 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-[#CB1B29] animate-pulse" />
               <span>OFFICIAL AGENDA</span>
             </div>
-            <p className="font-serif-display text-xl sm:text-2xl font-bold text-[#25231F] tracking-tight">
-              TO BE ANNOUNCED
-            </p>
+            {isAgendaConfirmed ? (
+              <p className="font-serif-display text-lg sm:text-xl font-bold text-[#25231F] leading-snug break-words">
+                {committee.agenda.title}
+              </p>
+            ) : (
+              <p className="font-serif-display text-xl sm:text-2xl font-bold text-[#25231F] tracking-tight">
+                {committee.agenda.title}
+              </p>
+            )}
           </div>
 
           {/* Short Description */}
@@ -126,26 +136,18 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
             </div>
 
             {/* Modal Header | FIXED (flex-shrink-0), stays visible & accessible at all times */}
-            <div className="flex-shrink-0 p-5 sm:p-6 border-b border-[#25231F]/15 bg-[#F6F4EB] relative flex items-start gap-4 pr-14 sm:pr-16">
+            <div className="flex-shrink-0 p-5 sm:p-6 border-b border-[#25231F]/15 bg-[#F6F4EB] relative flex items-center gap-4 pr-14 sm:pr-16">
               {/* Committee Insignia Crest Seal */}
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xs border border-[#CB1B29]/30 bg-[#EBE9D8] p-1.5 flex items-center justify-center text-[#CB1B29] shrink-0 shadow-xs">
                 <CommitteeInsignia id={committee.id} size="100%" />
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tech text-[#CB1B29] mb-1">
-                  <span className="font-bold px-2 py-0.5 bg-[#CB1B29] text-[#EBE9D8] rounded-2xs">
-                    {committee.acronym}
-                  </span>
-                  <span className="text-[#25231F]/60 text-[10px] sm:text-[11px] uppercase tracking-wider">
-                    {committee.type}
-                  </span>
-                </div>
                 <h3 id={`modal-title-${committee.id}`} className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F] leading-tight">
                   {committee.name}
                 </h3>
                 <p className="text-xs font-mono-tech text-[#25231F]/70 mt-1">
-                  Matrix: {committee.delegationType}
+                  {committee.delegationType}
                 </p>
               </div>
 
@@ -180,16 +182,26 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
                     <span className="w-2 h-2 rounded-full bg-[#CB1B29] animate-pulse" />
                     OFFICIAL COMMITTEE AGENDA
                   </h4>
-                  <span className="text-[10px] font-mono-tech uppercase px-2.5 py-0.5 rounded-2xs bg-[#CB1B29]/10 text-[#CB1B29] font-bold border border-[#CB1B29]/25">
-                    STATUS: TBA
-                  </span>
+                  {!isAgendaConfirmed && (
+                    <span className="text-[10px] font-mono-tech uppercase px-2.5 py-0.5 rounded-2xs bg-[#CB1B29]/10 text-[#CB1B29] font-bold border border-[#CB1B29]/25">
+                      STATUS: TBA
+                    </span>
+                  )}
                 </div>
-                <div className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#25231F]">
-                  TO BE ANNOUNCED
-                </div>
-                <p className="text-xs sm:text-sm font-mono-tech text-[#25231F]/65 pt-1 border-t border-[#25231F]/10">
-                  The substantive agenda and consultative debate topics will be formally unveiled by the Executive Board prior to delegate accreditation.
-                </p>
+                {isAgendaConfirmed ? (
+                  <p className="font-serif-display text-xl sm:text-2xl font-bold leading-snug text-[#25231F] break-words">
+                    {committee.agenda.title}
+                  </p>
+                ) : (
+                  <>
+                    <div className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#25231F]">
+                      {committee.agenda.title}
+                    </div>
+                    <p className="text-xs sm:text-sm font-mono-tech text-[#25231F]/65 pt-1 border-t border-[#25231F]/10">
+                      The substantive agenda and consultative debate topics will be formally unveiled by the Executive Board prior to delegate accreditation.
+                    </p>
+                  </>
+                )}
               </div>
 
               {/* Section 2: Portfolio Matrix */}
@@ -200,15 +212,40 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
                     PORTFOLIO MATRIX
                   </h4>
                   <span className="text-[10px] font-mono-tech uppercase px-2.5 py-0.5 rounded-2xs bg-[#25231F]/10 text-[#25231F] font-bold border border-[#25231F]/20">
-                    STATUS: TBA
+                    {hasPublishedPortfolios ? `${committeePortfolios.portfolios.length} PORTFOLIOS` : 'STATUS: TBA'}
                   </span>
                 </div>
-                <div className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#25231F]">
-                  TO BE ANNOUNCED
-                </div>
-                <p className="text-xs sm:text-sm font-mono-tech text-[#25231F]/65 pt-1 border-t border-[#25231F]/10">
-                  Country matrix, sovereign representations, and specialized character allocations will be published alongside committee accreditation guidelines.
-                </p>
+                {hasPublishedPortfolios ? (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                      {committeePortfolios.portfolios.map((portfolioName, pIdx) => (
+                        <div
+                          key={portfolioName}
+                          className="flex items-start gap-2 px-3 py-2 bg-[#EBE9D8]/80 border border-[#25231F]/10 rounded-xs text-xs font-body text-[#25231F]"
+                        >
+                          <span className="font-mono-tech text-[10px] text-[#CB1B29] font-bold shrink-0 pt-0.5">
+                            {String(pIdx + 1).padStart(2, '0')}
+                          </span>
+                          <span className="leading-snug break-words min-w-0">
+                            {portfolioName}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-xs font-mono-tech text-[#25231F]/65 pt-2 border-t border-[#25231F]/10">
+                      Approved sovereign representation matrix for {committee.acronym} ({committeePortfolios.portfolios.length} portfolios).
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#25231F]">
+                      TO BE ANNOUNCED
+                    </div>
+                    <p className="text-xs sm:text-sm font-mono-tech text-[#25231F]/65 pt-1 border-t border-[#25231F]/10">
+                      Country matrix, sovereign representations, and specialized character allocations will be published alongside committee accreditation guidelines.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
