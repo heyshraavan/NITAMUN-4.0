@@ -547,8 +547,6 @@ export const RegistrationPage: React.FC = () => {
         {/* Section Heading */}
         <SectionHeading
           as="h1"
-          sectionNumber="05"
-          eyebrow="DELEGATE ACCREDITATION & ADMISSIONS"
           title="Register Now"
           titleAccent="NITAMUN 4.0 Online"
           subtitle="Official individual delegate registration portal. Submit your personal, academic, and four-council preference dossier for the fourth edition convened online on January 23–24, 2027."
@@ -685,9 +683,6 @@ export const RegistrationPage: React.FC = () => {
             {/* Top Form Header */}
             <div className="pb-6 border-b border-[#25231F]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] font-mono-tech uppercase text-[#CB1B29] font-bold tracking-widest block mb-1">
-                  OFFICIAL ACCREDITATION DOSSIER
-                </span>
                 <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#25231F]">
                   Register Now
                 </h2>

@@ -146,16 +146,6 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <div className="relative z-10">
-                    {/* Top Row: Acronym Badge & Council Type */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-mono-tech text-xs text-[#CB1B29] font-bold px-2 py-0.5 bg-[#CB1B29]/10 border border-[#CB1B29]/25 uppercase tracking-wide">
-                        {c.acronym}
-                      </span>
-                      <span className="text-[10px] font-mono-tech text-[#25231F]/50 uppercase tracking-wider font-semibold">
-                        {c.type.split('/')[0].trim()}
-                      </span>
-                    </div>
-
                     {/* Committee Title */}
                     <h4 className="font-serif-display text-xl sm:text-2xl font-bold text-[#25231F] group-hover:text-[#CB1B29] transition-colors leading-snug mb-3">
                       {c.name}

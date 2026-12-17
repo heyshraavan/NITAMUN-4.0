@@ -130,11 +130,6 @@ export const Header: React.FC = () => {
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {dest.label}
-                  {dest.badge && !isActive && (
-                    <span className="ml-1 text-[9px] font-mono-tech px-1 py-0.2 rounded-xs bg-[#CB1B29]/15 text-[#CB1B29]">
-                      {dest.badge}
-                    </span>
-                  )}
                 </button>
               );
             })}

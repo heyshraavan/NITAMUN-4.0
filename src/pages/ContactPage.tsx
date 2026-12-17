@@ -166,8 +166,6 @@ export const ContactPage: React.FC = () => {
         {/* Section Heading */}
         <SectionHeading
           as="h1"
-          sectionNumber="06"
-          eyebrow="COMMUNICATION & INQUIRIES"
           title="Connect with the Secretariat"
           titleAccent="Inquiry Desk"
           subtitle="Direct channels of communication for delegates, educational institutions, participants, and diplomatic partners."

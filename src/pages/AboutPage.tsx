@@ -34,8 +34,6 @@ export const AboutPage: React.FC = () => {
         {/* 1. Page Header */}
         <SectionHeading
           as="h1"
-          sectionNumber="02"
-          eyebrow="ABOUT US & INSTITUTIONAL PROFILE"
           title="Where Diplomacy Meets Rigour"
           titleAccent="NITAMUN & MUNSOC"
           subtitle="Explore the conference mandate, host society, academic mentorship, and leadership driving the Fourth Edition of Model United Nations at the National Institute of Technology Agartala."

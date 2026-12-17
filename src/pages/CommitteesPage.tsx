@@ -15,8 +15,6 @@ export const CommitteesPage: React.FC = () => {
         {/* Section Heading */}
         <SectionHeading
           as="h1"
-          sectionNumber="04"
-          eyebrow="CHAMBERS OF DELIBERATION"
           title="The Four Committees"
           titleAccent="NITAMUN 4.0 Councils"
           subtitle="Explore the councils simulating continuous crisis statecraft, universal humanitarian protections, socioeconomic gender equity, and dynamic Indian parliamentary politics."

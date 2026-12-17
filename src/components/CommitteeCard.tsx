@@ -55,18 +55,8 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
         </div>
 
         <div className="relative z-10">
-          {/* Top Row: Acronym Badge & Council Type */}
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="font-mono-tech text-xs text-[#CB1B29] font-bold px-2.5 py-0.5 bg-[#CB1B29]/10 border border-[#CB1B29]/25 uppercase tracking-wide">
-              {committee.acronym}
-            </span>
-            <span className="text-[11px] font-mono-tech text-[#25231F]/60 uppercase text-right font-medium">
-              {committee.type.split('/')[0].trim()}
-            </span>
-          </div>
-
           {/* Committee Full Name */}
-          <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F] group-hover:text-[#CB1B29] transition-colors leading-snug mb-3">
+          <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#25231F] group-hover:text-[#CB1B29] transition-colors leading-snug mb-3 pr-10">
             {committee.name}
           </h3>
 
