@@ -218,22 +218,45 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
                 {hasPublishedPortfolios ? (
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                      {committeePortfolios.portfolios.map((portfolioName, pIdx) => (
-                        <div
-                          key={portfolioName}
-                          className="flex items-start gap-2 px-3 py-2 bg-[#EBE9D8]/80 border border-[#25231F]/10 rounded-xs text-xs font-body text-[#25231F]"
-                        >
-                          <span className="font-mono-tech text-[10px] text-[#CB1B29] font-bold shrink-0 pt-0.5">
-                            {String(pIdx + 1).padStart(2, '0')}
-                          </span>
-                          <span className="leading-snug break-words min-w-0">
-                            {portfolioName}
-                          </span>
-                        </div>
-                      ))}
+                      {committeePortfolios.portfolios.map((portfolioName, pIdx) => {
+                        const isPoliticalDignitary =
+                          committeePortfolios.portfolioType === 'Political Dignitary';
+                        const splitIdx = isPoliticalDignitary
+                          ? portfolioName.lastIndexOf(' (')
+                          : -1;
+                        const personName =
+                          splitIdx > -1 ? portfolioName.slice(0, splitIdx) : portfolioName;
+                        const partyTag =
+                          splitIdx > -1 ? portfolioName.slice(splitIdx + 1) : '';
+
+                        return (
+                          <div
+                            key={portfolioName}
+                            className="flex items-start gap-2 px-3 py-2 bg-[#EBE9D8]/80 border border-[#25231F]/10 rounded-xs text-xs font-body text-[#25231F]"
+                          >
+                            <span className="font-mono-tech text-[10px] text-[#CB1B29] font-bold shrink-0 pt-0.5">
+                              {String(pIdx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="leading-snug break-words min-w-0">
+                              {partyTag ? (
+                                <>
+                                  <span className="font-semibold text-[#25231F]">
+                                    {personName}
+                                  </span>{' '}
+                                  <span className="font-mono-tech text-[11px] text-[#25231F]/65">
+                                    {partyTag}
+                                  </span>
+                                </>
+                              ) : (
+                                portfolioName
+                              )}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
                     <p className="text-xs font-mono-tech text-[#25231F]/65 pt-2 border-t border-[#25231F]/10">
-                      Approved sovereign representation matrix for {committee.acronym} ({committeePortfolios.portfolios.length} portfolios).
+                      Approved {committeePortfolios.portfolioType === 'Political Dignitary' ? 'representation' : 'sovereign representation'} matrix for {committee.acronym} ({committeePortfolios.portfolios.length} portfolios).
                     </p>
                   </>
                 ) : (

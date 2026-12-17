@@ -298,13 +298,85 @@ const UNCSW_KEYS: readonly CountryKey[] = [
   'Zambia',
 ];
 
-// AIPPM portfolios have not been finalised; zero selectable suggestions until announced.
-const AIPPM_PORTFOLIOS: string[] = [];
+// Approved 65 AIPPM portfolios (Individual Name + Political Party Affiliation)
+const AIPPM_ENTRIES: readonly CountryEntry[] = [
+  { displayName: 'Narendra Modi (BJP)', aliases: [] },
+  { displayName: 'Amit Shah (BJP)', aliases: [] },
+  { displayName: 'Rajnath Singh (BJP)', aliases: [] },
+  { displayName: 'Nirmala Sitharaman (BJP)', aliases: [] },
+  { displayName: 'J. P. Nadda (BJP)', aliases: ['JP Nadda'] },
+  { displayName: 'Kiren Rijiju (BJP)', aliases: [] },
+  { displayName: 'Jyotiraditya Scindia (BJP)', aliases: [] },
+  { displayName: 'Annapurna Devi (BJP)', aliases: [] },
+  { displayName: 'Piyush Goyal (BJP)', aliases: [] },
+  { displayName: 'Himanta Biswa Sarma (BJP)', aliases: [] },
+  { displayName: 'Devendra Fadnavis (BJP)', aliases: [] },
+  { displayName: 'Yogi Adityanath (BJP)', aliases: [] },
+  { displayName: 'Smriti Irani (BJP)', aliases: [] },
+  { displayName: 'Suvendu Adhikari (BJP)', aliases: [] },
+  { displayName: 'Arjun Ram Meghwal (BJP)', aliases: [] },
+  { displayName: 'Raghav Chadha (BJP)', aliases: [] },
+  { displayName: 'Nitish Kumar (JD(U))', aliases: ['JDU'] },
+  { displayName: 'N. Chandrababu Naidu (TDP)', aliases: ['N Chandrababu Naidu', 'Chandrababu Naidu'] },
+  { displayName: 'Chirag Paswan (LJP)', aliases: [] },
+  { displayName: 'Conrad K. Sangma (NPP)', aliases: ['Conrad Sangma'] },
+  { displayName: 'Pawan Kalyan (Jana Sena Party)', aliases: ['JSP'] },
+  { displayName: 'Eknath Shinde (Shiv Sena)', aliases: [] },
+  { displayName: 'Rahul Gandhi (INC)', aliases: [] },
+  { displayName: 'Mallikarjun Kharge (INC)', aliases: [] },
+  { displayName: 'Sonia Gandhi (INC)', aliases: [] },
+  { displayName: 'Shashi Tharoor (INC)', aliases: [] },
+  { displayName: 'Priyanka Gandhi Vadra (INC)', aliases: [] },
+  { displayName: 'Jairam Ramesh (INC)', aliases: [] },
+  { displayName: 'Gaurav Gogoi (INC)', aliases: [] },
+  { displayName: 'K. C. Venugopal (INC)', aliases: ['KC Venugopal'] },
+  { displayName: 'Siddaramaiah (INC)', aliases: [] },
+  { displayName: 'A. Revanth Reddy (INC)', aliases: ['A Revanth Reddy', 'Revanth Reddy'] },
+  { displayName: 'Amar Kale (NCP)', aliases: [] },
+  { displayName: 'Arvind Kejriwal (AAP)', aliases: [] },
+  { displayName: 'Manish Sisodia (AAP)', aliases: [] },
+  { displayName: 'Atishi (AAP)', aliases: [] },
+  { displayName: 'Bhagwant Mann (AAP)', aliases: [] },
+  { displayName: 'Sanjay Singh (AAP)', aliases: [] },
+  { displayName: 'Mamata Banerjee (AITC)', aliases: ['TMC'] },
+  { displayName: 'Abhishek Banerjee (AITC)', aliases: ['TMC'] },
+  { displayName: 'Mahua Moitra (AITC)', aliases: ['TMC'] },
+  { displayName: 'Kirti Azad (AITC)', aliases: ['TMC'] },
+  { displayName: 'M. K. Stalin (DMK)', aliases: ['MK Stalin'] },
+  { displayName: 'Kanimozhi Karunanidhi (DMK)', aliases: [] },
+  { displayName: 'Akhilesh Yadav (Samajwadi Party)', aliases: ['SP'] },
+  { displayName: 'Dimple Yadav (Samajwadi Party)', aliases: ['SP'] },
+  { displayName: 'Sharad Pawar (NCP)', aliases: [] },
+  { displayName: 'Supriya Sule (NCP)', aliases: [] },
+  { displayName: 'Tejashwi Yadav (RJD)', aliases: [] },
+  { displayName: 'Uddhav Thackeray (UBT)', aliases: [] },
+  { displayName: 'Sanjay Raut (UBT)', aliases: [] },
+  { displayName: 'Omar Abdullah (JKNC)', aliases: [] },
+  { displayName: 'Mehbooba Mufti (PDP)', aliases: [] },
+  { displayName: 'Asaduddin Owaisi (AIMIM)', aliases: [] },
+  { displayName: 'Mayawati (BSP)', aliases: [] },
+  { displayName: 'K. Chandrashekar Rao (BRS)', aliases: ['K Chandrashekar Rao', 'KCR'] },
+  { displayName: 'Hemant Soren (JMM)', aliases: [] },
+  { displayName: 'Naveen Patnaik (BJD)', aliases: [] },
+  { displayName: 'Pradyot Bikram Manikya Debbarma (TIPRA Motha)', aliases: [] },
+  { displayName: 'Pinarayi Vijayan (CPI(M))', aliases: ['CPIM'] },
+  { displayName: 'C. Joseph Vijay (Vijay) (TVK)', aliases: ['Joseph Vijay', 'C Joseph Vijay'] },
+  { displayName: 'Rajesh Ranjan (Pappu Yadav) (Independent)', aliases: [] },
+  { displayName: 'Jitan Ram Manjhi (HAM(S))', aliases: ['HAMS'] },
+  { displayName: 'H. D. Kumaraswamy (JD(S))', aliases: ['HD Kumaraswamy', 'JDS'] },
+  { displayName: 'Jayant Chaudhary (RLD)', aliases: [] },
+];
+
+const AIPPM_PORTFOLIOS: string[] = AIPPM_ENTRIES.map((e) => e.displayName);
 
 const unscOptions = buildCountryOptions(UNSC_KEYS);
 const unhrcOptions = buildCountryOptions(UNHRC_KEYS);
 const uncswOptions = buildCountryOptions(UNCSW_KEYS);
-const aippmOptions: PortfolioOption[] = [];
+const aippmOptions: PortfolioOption[] = AIPPM_ENTRIES.map((e) => ({
+  displayName: e.displayName,
+  value: e.displayName,
+  aliases: [...e.aliases],
+}));
 
 export const COMMITTEE_PORTFOLIOS: Record<CommitteeId, CommitteePortfolioData> = {
   UNSC: {
