@@ -24,11 +24,6 @@ import {
 
 const GENDERS = ['Male', 'Female', 'Other'] as const;
 const ACADEMIC_YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Other'] as const;
-const MUN_EXPERIENCES = [
-  { value: 'Beginner', label: 'Beginner', desc: 'First-time delegate or 1–2 MUN conferences' },
-  { value: 'Intermediate', label: 'Intermediate', desc: '3–5 committee simulations' },
-  { value: 'Advanced', label: 'Advanced', desc: '6+ simulations or Executive Board background' },
-] as const;
 
 interface RegistrationFormData {
   fullName: string;
@@ -119,6 +114,20 @@ export const RegistrationPage: React.FC = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (name === 'munExperience') {
+      const trimmed = value.trim();
+      if (trimmed !== '' && !/^\d+$/.test(trimmed)) {
+        setErrors((prev) => ({
+          ...prev,
+          munExperience: 'Please enter a valid non-negative whole number (0 or greater). Decimals, negative numbers, and letters are not allowed.',
+        }));
+      } else if (errors.munExperience) {
+        setErrors((prev) => ({ ...prev, munExperience: '' }));
+      }
+      return;
+    }
+
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -269,9 +278,12 @@ export const RegistrationPage: React.FC = () => {
       newErrors.academicYear = 'Please select your academic year.';
     }
 
-    // MUN Experience
-    if (!formData.munExperience) {
-      newErrors.munExperience = 'Please select your MUN experience level.';
+    // MUN Experience (non-negative whole numbers only, allowing 0)
+    const munExpTrimmed = formData.munExperience.trim();
+    if (munExpTrimmed === '') {
+      newErrors.munExperience = 'Please enter the number of previous MUN conferences you have participated in.';
+    } else if (!/^\d+$/.test(munExpTrimmed)) {
+      newErrors.munExperience = 'Please enter a valid non-negative whole number (0 or greater). Decimals, negative numbers, and letters are not allowed.';
     }
 
     // Committee Preferences (Preference 1 & Preference 2 are MANDATORY; 3 & 4 are OPTIONAL)
@@ -364,7 +376,7 @@ export const RegistrationPage: React.FC = () => {
           gender: formData.gender,
           institution: formData.institution.trim(),
           academic_year: formData.academicYear,
-          mun_experience: formData.munExperience,
+          mun_experience: formData.munExperience.trim().replace(/^0+(?=\d)/, ''),
 
           preference_1_committee: formData.preference1Committee,
           preference_1_portfolio_1: formData.preference1Portfolio1 || '',
@@ -963,36 +975,41 @@ export const RegistrationPage: React.FC = () => {
                 </legend>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                {MUN_EXPERIENCES.map((exp) => {
-                  const isSelected = formData.munExperience === exp.value;
-                  return (
-                    <label
-                      key={exp.value}
-                      className={`p-4 border rounded-xs cursor-pointer transition-all flex flex-col justify-between ${
-                        isSelected
-                          ? 'border-[#CB1B29] bg-[#EBE9D8] ring-1 ring-[#CB1B29] shadow-xs'
-                          : 'border-[#25231F]/15 bg-[#EBE9D8]/50 hover:border-[#25231F]/40'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-heading font-bold text-sm text-[#25231F]">{exp.label}</span>
-                        <input
-                          type="radio"
-                          name="munExperience"
-                          value={exp.value}
-                          checked={isSelected}
-                          onChange={handleChange}
-                          className="accent-[#CB1B29] w-4 h-4 cursor-pointer"
-                        />
-                      </div>
-                      <p className="text-xs text-[#25231F]/70 font-body leading-relaxed">{exp.desc}</p>
-                    </label>
-                  );
-                })}
+              <div className="space-y-2 pt-1">
+                <label
+                  htmlFor="munExperience"
+                  className="block text-xs font-mono-tech uppercase font-bold text-[#25231F]"
+                >
+                  How many Model United Nations conferences have you previously participated in?{' '}
+                  <span className="text-[#CB1B29]">*</span>
+                </label>
+                <p
+                  id="munExperience-help"
+                  className="text-xs text-[#25231F]/70 font-body leading-relaxed"
+                >
+                  Enter the total number of MUN conferences you have attended, including online and offline conferences.
+                </p>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  id="munExperience"
+                  name="munExperience"
+                  value={formData.munExperience}
+                  onChange={handleChange}
+                  placeholder="Enter number of previous MUNs"
+                  aria-required="true"
+                  aria-invalid={!!errors.munExperience}
+                  aria-describedby={errors.munExperience ? 'munExperience-help munExperience-error' : 'munExperience-help'}
+                  className={`w-full px-4 py-3 bg-[#EBE9D8] text-[#25231F] border rounded-xs font-body text-sm placeholder-[#25231F]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-[#CB1B29] ${
+                    errors.munExperience ? 'border-[#CB1B29] bg-red-50/20' : 'border-[#25231F]/20'
+                  }`}
+                />
               </div>
               {errors.munExperience && (
-                <p className="mt-1 text-xs font-mono-tech text-[#CB1B29]">{errors.munExperience}</p>
+                <p id="munExperience-error" className="mt-1 text-xs font-mono-tech text-[#CB1B29]">
+                  {errors.munExperience}
+                </p>
               )}
             </fieldset>
 
