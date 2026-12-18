@@ -215,9 +215,10 @@ export const committeesData: CommitteeItem[] = [
     type: "Conventional General Assembly Body",
     delegationType: "Single Delegate",
     agenda: {
-      status: "TBA",
-      title: "TO BE ANNOUNCED",
-      description: "Official agenda item to be released by the Executive Board prior to accreditation.",
+      status: "CONFIRMED",
+      title:
+        "Reassessing the Institutional Effectiveness of the Universal Periodic Review Mechanism in Securing State Compliance with International Human Rights Obligations",
+      description: "",
     },
     overview:
       "Responsible for strengthening the promotion and protection of human rights globally. Delegates tackle urgent humanitarian imperatives, examining state accountability, refugee protections, civil liberties, and institutional equity across jurisdictions.",
