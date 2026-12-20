@@ -234,9 +234,10 @@ export const committeesData: CommitteeItem[] = [
     type: "Functional Commission of ECOSOC",
     delegationType: "Single Delegate",
     agenda: {
-      status: "TBA",
-      title: "TO BE ANNOUNCED",
-      description: "Official agenda item to be released by the Executive Board prior to accreditation.",
+      status: "CONFIRMED",
+      title:
+        "Deliberation on safeguarding women in digital spaces with special emphasis on growing incel culture",
+      description: "",
     },
     overview:
       "The principal global intergovernmental body dedicated exclusively to the promotion of gender equality and the empowerment of women. Delegates debate socio-economic barriers, institutional equity, maternal health protections, and legislative parity across emerging economies.",
