@@ -198,9 +198,10 @@ export const committeesData: CommitteeItem[] = [
     type: "Continuous Crisis / Specialized Agency",
     delegationType: "Single Delegate (P5 & Elected Members)",
     agenda: {
-      status: "TBA",
-      title: "TO BE ANNOUNCED",
-      description: "Official agenda text to be released by the Executive Board prior to accreditation.",
+      status: "CONFIRMED",
+      title:
+        "Reviewing the threat posed by foreign terrorist fighters and strengthening international cooperation to counter terrorism and violent extremism.",
+      description: "",
     },
     overview:
       "The pre-eminent organ tasked with the maintenance of international peace and security under the UN Charter. Featuring legally binding resolutions, presidential statements, and rapid, high-stakes continuous crisis updates that test tactical statecraft under immense pressure.",
